@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+      <style>
+        body{
+            font-family: Arial, sans-serif;
+            background: #f5f5f5;
+        }
+
+        .grid{
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 20px;
+            padding: 20px;
+        }
+         
+        .card{
+            background: white;
+            border-radius: 12px;
+            padding: 10px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+            text-align: center;
+            transform: 0.2;
+        }
+        
+        .card:hover{
+            transform: scale(1.04);
+        }
+
+        img{
+            width: 100%;
+            border-radius: 10px;
+        }
+
+        h3{
+            font-size: 18px;
+            margin: 10px 0;
+        }
+    </style>
+
+    
+
+   
+    <div class="grid"></div>
+
+    <script>
+        const grid = document.querySelector('.grid');
+
+        fetch('https://www.themealdb.com/api/json/v1/1/search.php?s=')
+    .then(res => res.json())
+    .then(data => {
+        data.meals.forEach(meal => {
+            const card = document.createElement('div');
+            card.className = 'card';
+
+            card.innerHTML = `
+            <img src="${meal.strMealThumb}" alt="${meal.strMeal}">
+          <h3>${meal.strMeal}</h3>
+          `;
+
+          grid.appendChild(card);
+            
+        });
+    })
+    </script>
+
+</body>
+</html>
